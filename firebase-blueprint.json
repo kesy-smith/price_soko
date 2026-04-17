@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID" },
+        "name": { "type": "string", "description": "Display name" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "createdAt": { "type": "number", "description": "Creation timestamp" },
+        "isTrusted": { "type": "boolean", "description": "Whether the user is a trusted contributor" }
+      },
+      "required": ["uid", "name", "phone", "createdAt"]
+    },
+    "PriceSubmission": {
+      "title": "PriceSubmission",
+      "description": "A submission of a product price in a specific location",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "price": { "type": "number" },
+        "unit": { "type": "string" },
+        "location": { "type": "string" },
+        "category": { "type": "string", "enum": ["Food", "Fuel", "Transport", "Other"] },
+        "comment": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "productName", "price", "unit", "location", "category", "userId", "userName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/prices/{priceId}": {
+      "schema": "PriceSubmission",
+      "description": "Price submissions"
+    }
+  }
+}
